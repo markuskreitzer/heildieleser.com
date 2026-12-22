@@ -1,6 +1,6 @@
 <script>
-  import Ornament from '$lib/components/Ornament.svelte';
-  import { t, langPath } from '$lib/i18n.js';
+  import Ornament from '#lib/components/Ornament.svelte';
+  import { t, langPath } from '#lib/i18n.js';
   let { data } = $props();
 
   let lang = $derived(data.lang);
@@ -37,7 +37,7 @@
   <h2>{t('home.ledeTitle', lang)}</h2>
   <ul class="entries">
     {#each data.editorials as ed}
-      {@const v = view(ed, lang)}
+      {const v = $derived(view(ed, lang))}
       <li>
         <a href={langPath(`/heil/${ed.slug}`, lang)}>
           <span class="month">{v.month} {v.year}</span>
