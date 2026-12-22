@@ -37,7 +37,7 @@
   <h2>{t('home.ledeTitle', lang)}</h2>
   <ul class="entries">
     {#each data.editorials as ed}
-      {@const v = view(ed, lang)}
+      {const v = $derived(view(ed, lang))}
       <li>
         <a href={langPath(`/heil/${ed.slug}`, lang)}>
           <span class="month">{v.month} {v.year}</span>
